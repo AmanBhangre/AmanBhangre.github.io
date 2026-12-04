@@ -1,0 +1,622 @@
+<title>Aman Bhangre</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: wide 72rem canvas over a masked grid + two soft glows; bold display hero with a live terminal;
+   bento tiles for work and skills; case studies open as their own #views with animated system diagrams. Dark by design. */
+:root {
+  --bg: #0a0c11;
+  --bg-2: #0f1219;
+  --tile: rgba(255,255,255,.028);
+  --tile-hi: rgba(255,255,255,.05);
+  --line: rgba(255,255,255,.08);
+  --line-hi: rgba(255,255,255,.16);
+  --fg: #eceef3;
+  --muted: #a3a9b7;
+  --faint: #757c8b;
+  --amber: #f2b45c;
+  --amber-ink: #1b1306;
+  --teal: #5fd3c3;
+  --ok: #6fd39a;
+  --glow-a: rgba(242,180,92,.16);
+  --glow-b: rgba(95,211,195,.11);
+
+  --f-display: "Bricolage Grotesque", "IBM Plex Sans", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --wide: 72rem;
+  --r: 14px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.65 var(--f-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--amber); color: var(--amber-ink); }
+
+/* backdrop: grid, glows, grain */
+.backdrop { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.backdrop .grid { position: absolute; inset: 0;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px; opacity: .55;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+          mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%); }
+.backdrop .g1, .backdrop .g2 { position: absolute; border-radius: 50%; filter: blur(80px); }
+.backdrop .g1 { width: 46rem; height: 30rem; left: -12rem; top: -10rem; background: var(--glow-a); animation: drift 18s ease-in-out infinite alternate; }
+.backdrop .g2 { width: 40rem; height: 28rem; right: -14rem; top: 8rem; background: var(--glow-b); animation: drift 22s ease-in-out infinite alternate-reverse; }
+@keyframes drift { to { transform: translate(4rem, 2rem) scale(1.08); } }
+.backdrop .grain { position: absolute; inset: -50%; opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+.wrap { max-width: var(--wide); margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+
+/* header */
+main { position: relative; z-index: 1; }
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; padding-block: 14px; }
+.navbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 8px 8px 18px; border: 1px solid var(--line); border-radius: 999px; background: rgba(12,14,20,.72); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); }
+.mark { font: 500 .9rem/1 var(--f-mono); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+.mark i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+.navbar nav { display: flex; gap: 2px; flex-wrap: wrap; }
+.navbar nav a { font: 500 .85rem/1 var(--f-body); color: var(--muted); text-decoration: none; padding: 9px 12px; border-radius: 999px; transition: color .2s, background .2s; }
+.navbar nav a:hover { color: var(--fg); background: var(--tile-hi); }
+.navbar nav a.cta { color: var(--amber-ink); background: var(--amber); }
+@media (max-width: 620px) { .navbar nav a:not(.cta) { display: none; } }
+
+/* type */
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.eyebrow { font: 500 .72rem/1 var(--f-mono); text-transform: uppercase; letter-spacing: .16em; color: var(--faint); display: inline-flex; align-items: center; gap: 10px; }
+.eyebrow::before { content: ""; width: 18px; height: 1px; background: var(--amber); }
+h2.big { font: 700 clamp(2rem, 4.6vw, 3.3rem)/1.02 var(--f-display); letter-spacing: -.025em; }
+h3 { font: 600 1.15rem/1.3 var(--f-body); }
+.muted { color: var(--muted); }
+.ph { font: 400 .82em/1.45 var(--f-mono); color: var(--amber); background: rgba(242,180,92,.08); border: 1px dashed rgba(242,180,92,.5); border-radius: 4px; padding: 0 .35em; }
+
+/* hero */
+.hero { display: grid; gap: 48px; padding-block: 72px 40px; align-items: center; }
+@media (min-width: 940px) { .hero { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); padding-block: 96px 56px; } }
+.hero-copy { display: grid; gap: 26px; min-width: 0; }
+.chip { justify-self: start; display: inline-flex; align-items: center; gap: 10px; font: 500 .8rem/1 var(--f-mono); color: var(--fg); padding: 9px 14px; border: 1px solid var(--line-hi); border-radius: 999px; background: var(--tile); }
+.pulse { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+.pulse::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--ok); animation: ping 1.8s ease-out infinite; }
+@keyframes ping { from { transform: scale(.6); opacity: .9; } to { transform: scale(1.8); opacity: 0; } }
+.hero h1 { font: 800 clamp(3rem, 8.6vw, 6.6rem)/.92 var(--f-display); letter-spacing: -.045em; }
+.hero h1 .dim { color: transparent; -webkit-text-stroke: 1.2px rgba(236,238,243,.42); }
+.hero h1 .hot { background: linear-gradient(100deg, var(--amber) 10%, #ffd9a0 55%, var(--teal) 120%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero .lede { font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--muted); max-width: 36rem; }
+.hero .lede strong { color: var(--fg); font-weight: 500; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; font: 600 .92rem/1 var(--f-body); padding: 15px 20px; border-radius: 10px; text-decoration: none; border: 1px solid var(--line-hi); color: var(--fg); background: var(--tile); transition: transform .2s, box-shadow .2s, border-color .2s, background .2s; }
+.btn:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.28); background: var(--tile-hi); }
+.btn.primary { background: var(--amber); color: var(--amber-ink); border-color: transparent; box-shadow: 0 10px 34px -10px rgba(242,180,92,.7); }
+.btn.primary:hover { box-shadow: 0 16px 44px -10px rgba(242,180,92,.85); background: #f6c072; }
+.btn .ar { transition: transform .2s; }
+.btn:hover .ar { transform: translateX(3px); }
+
+/* terminal */
+.term { min-width: 0; border-radius: var(--r); border: 1px solid var(--line-hi); background: linear-gradient(180deg, rgba(20,24,33,.92), rgba(10,12,17,.95)); box-shadow: 0 40px 80px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.02) inset, 0 0 60px -20px var(--glow-a); overflow: hidden; transform: perspective(1200px) rotateY(-4deg) rotateX(2deg); transition: transform .5s; }
+.term:hover { transform: none; }
+@media (max-width: 939px) { .term { transform: none; } }
+.term .bar { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.term .bar i { width: 11px; height: 11px; border-radius: 50%; background: #3a3f4b; }
+.term .bar i:nth-child(1) { background: #ff6159; } .term .bar i:nth-child(2) { background: #ffbd2e; } .term .bar i:nth-child(3) { background: #28c941; }
+.term .bar span { margin-left: auto; font: 400 .75rem/1 var(--f-mono); color: var(--faint); }
+.term pre { margin: 0; padding: 18px 18px 22px; font: 400 .84rem/1.8 var(--f-mono); color: var(--muted); white-space: pre; overflow-x: auto; min-height: 22em; }
+.term .c { color: var(--amber); } .term .k { color: var(--faint); } .term .v { color: var(--fg); } .term .s { color: var(--teal); } .term .o { color: var(--ok); }
+.cursor { display: inline-block; width: .6em; height: 1.1em; background: var(--amber); vertical-align: -3px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--r); background: var(--tile); overflow: hidden; }
+.stats > div { padding: 22px 22px 20px; display: grid; gap: 6px; border-left: 1px solid var(--line); min-width: 0; }
+.stats > div:first-child { border-left: 0; }
+.stats b { font: 700 clamp(1.6rem, 3.2vw, 2.4rem)/1 var(--f-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.stats b em { font-style: normal; color: var(--amber); }
+.stats span { font-size: .85rem; color: var(--muted); }
+@media (max-width: 760px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stats > div:nth-child(3) { border-left: 0; } .stats > div:nth-child(n+3) { border-top: 1px solid var(--line); } }
+
+/* marquee */
+.marquee { margin-top: 28px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.marquee .track { display: flex; gap: 12px; width: max-content; animation: slide 38s linear infinite; }
+.marquee span { font: 400 .8rem/1 var(--f-mono); color: var(--muted); padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* sections */
+section.sec { padding-block: 104px 0; display: grid; gap: 36px; }
+.sec-head { display: grid; gap: 16px; max-width: 44rem; }
+.sec-head p { color: var(--muted); font-size: 1.05rem; }
+
+/* bento */
+.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.tile { position: relative; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid var(--line); border-radius: var(--r); background: var(--tile); text-decoration: none; color: var(--fg); overflow: hidden; isolation: isolate; transition: border-color .25s, transform .25s; }
+.tile::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(242,180,92,.13), transparent 60%); }
+.tile:hover::before { opacity: 1; }
+a.tile:hover { border-color: rgba(242,180,92,.38); transform: translateY(-3px); }
+.tile .meta { font: 400 .74rem/1.3 var(--f-mono); color: var(--faint); text-transform: uppercase; letter-spacing: .1em; }
+.tile h3 { font: 700 1.45rem/1.12 var(--f-display); letter-spacing: -.015em; }
+.tile p { color: var(--muted); font-size: .96rem; }
+.tile .go { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; font: 500 .82rem/1 var(--f-mono); color: var(--muted); }
+.tile .go b { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line-hi); display: grid; place-items: center; font-weight: 400; transition: background .25s, color .25s, transform .25s; }
+a.tile:hover .go b { background: var(--amber); color: var(--amber-ink); border-color: transparent; transform: rotate(-45deg); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font: 400 .72rem/1 var(--f-mono); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; background: rgba(0,0,0,.2); }
+.w-4 { grid-column: span 4; } .w-3 { grid-column: span 3; } .w-2 { grid-column: span 2; } .h-2 { grid-row: span 2; }
+@media (max-width: 900px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } .w-4, .w-3 { grid-column: span 2; } .w-2 { grid-column: span 1; } .h-2 { grid-row: auto; } }
+@media (max-width: 560px) { .bento { grid-template-columns: 1fr; } .w-4, .w-3, .w-2 { grid-column: auto; } }
+
+.feature .big-num { font: 800 clamp(4rem, 9vw, 7rem)/.9 var(--f-display); letter-spacing: -.05em; background: linear-gradient(180deg, #fff 20%, rgba(255,255,255,.25)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.feature .big-num + span { font: 400 .8rem/1.4 var(--f-mono); color: var(--faint); }
+.mini-diagram { border: 1px solid var(--line); border-radius: 10px; background: rgba(0,0,0,.25); padding: 10px; overflow: hidden; }
+.mini-diagram svg { display: block; width: 100%; height: auto; }
+@media (max-width: 560px) { .mini-diagram { display: none; } }
+
+.note { display: flex; gap: 12px; align-items: flex-start; font-size: .92rem; color: var(--muted); padding: 14px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--tile); max-width: 44rem; }
+.note svg { flex: none; margin-top: 3px; color: var(--amber); }
+
+/* skills tiles */
+.skill .ico { width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center; border: 1px solid var(--line-hi); background: linear-gradient(160deg, rgba(242,180,92,.18), rgba(95,211,195,.06)); color: var(--amber); }
+.skill .ico svg { width: 20px; height: 20px; }
+.skill ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* repos */
+.repo .head { display: flex; align-items: center; gap: 10px; font: 500 .95rem/1.3 var(--f-mono); }
+.repo .head svg { color: var(--muted); flex: none; }
+.repo .foot { margin-top: auto; display: flex; gap: 16px; font: 400 .78rem/1 var(--f-mono); color: var(--faint); flex-wrap: wrap; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #3572a5; margin-right: 6px; vertical-align: -1px; }
+
+/* about + timeline */
+.about { display: grid; gap: 48px; }
+@media (min-width: 900px) { .about { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); } }
+.about .text { display: grid; gap: 18px; align-content: start; }
+.about .text p { color: var(--muted); font-size: 1.05rem; }
+.tl { position: relative; display: grid; gap: 4px; padding-left: 26px; }
+.tl::before { content: ""; position: absolute; left: 5px; top: 10px; bottom: 10px; width: 1px; background: linear-gradient(var(--amber), var(--teal) 50%, transparent); }
+.tl-item { position: relative; display: grid; gap: 4px; padding: 14px 18px; border-radius: 12px; transition: background .2s; }
+.tl-item:hover { background: var(--tile); }
+.tl-item::before { content: ""; position: absolute; left: -26px; top: 22px; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 2px solid var(--amber); }
+.tl-item.now::before { background: var(--amber); box-shadow: 0 0 14px var(--amber); }
+.tl-item .when { font: 400 .76rem/1.4 var(--f-mono); color: var(--faint); font-variant-numeric: tabular-nums; }
+.tl-item h3 { font-size: 1.05rem; }
+.tl-item p { color: var(--muted); font-size: .93rem; }
+
+/* contact */
+.contact { position: relative; overflow: hidden; display: grid; gap: 32px; padding: clamp(28px, 5vw, 56px); border-radius: 22px; border: 1px solid var(--line-hi); background: radial-gradient(600px 300px at 0% 0%, rgba(242,180,92,.16), transparent 70%), radial-gradient(500px 300px at 100% 100%, rgba(95,211,195,.12), transparent 70%), var(--bg-2); }
+@media (min-width: 900px) { .contact { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; } }
+.contact h2 { font: 800 clamp(2.3rem, 5.4vw, 4rem)/.98 var(--f-display); letter-spacing: -.04em; }
+.contact h2 span { color: var(--amber); }
+.contact dl { display: grid; gap: 10px; margin: 0; }
+.contact dl > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: rgba(0,0,0,.25); }
+.contact dt { font: 400 .76rem/1.6 var(--f-mono); color: var(--faint); text-transform: uppercase; letter-spacing: .1em; }
+.contact dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.contact dd a { text-decoration-color: var(--faint); text-underline-offset: 3px; }
+.contact dd a:hover { color: var(--amber); }
+@media (max-width: 480px) { .contact dl > div { grid-template-columns: 1fr; gap: 2px; } }
+
+footer { padding-block: 72px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; color: var(--faint); font-size: .85rem; border-top: 1px solid var(--line); margin-top: 104px; }
+footer .colophon { font: 400 .76rem/1.7 var(--f-mono); max-width: 40rem; }
+
+/* case view */
+.case { display: grid; gap: 44px; padding-block: 48px 0; }
+.back { justify-self: start; font: 500 .85rem/1 var(--f-mono); color: var(--muted); text-decoration: none; padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--tile); }
+.back:hover { color: var(--fg); border-color: var(--line-hi); }
+.case header { display: grid; gap: 20px; max-width: 54rem; }
+.case h1 { font: 800 clamp(2.6rem, 7vw, 5.2rem)/.95 var(--f-display); letter-spacing: -.04em; }
+.case .lede { font-size: 1.15rem; color: var(--muted); max-width: 44rem; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0; margin: 0; border: 1px solid var(--line); border-radius: var(--r); background: var(--tile); }
+.facts > div { padding: 18px 20px; display: grid; gap: 6px; border-left: 1px solid var(--line); min-width: 0; }
+.facts > div:first-child { border-left: 0; }
+.facts dt { font: 400 .7rem/1 var(--f-mono); text-transform: uppercase; letter-spacing: .12em; color: var(--faint); }
+.facts dd { margin: 0; font-size: .98rem; }
+@media (max-width: 760px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .facts > div:nth-child(3) { border-left: 0; } .facts > div:nth-child(n+3) { border-top: 1px solid var(--line); } }
+.case-body { display: grid; gap: 14px; }
+@media (min-width: 900px) { .case-body { grid-template-columns: repeat(2, minmax(0, 1fr)); } .case-body .full { grid-column: 1 / -1; } }
+.cs { display: grid; gap: 12px; align-content: start; padding: 26px; border: 1px solid var(--line); border-radius: var(--r); background: var(--tile); min-width: 0; }
+.cs h2 { font: 500 .74rem/1 var(--f-mono); text-transform: uppercase; letter-spacing: .14em; color: var(--amber); display: flex; align-items: center; gap: 10px; }
+.cs h2 span { color: var(--faint); }
+.cs p, .cs li { color: var(--muted); }
+.cs ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 8px; }
+.cs li::marker { color: var(--amber); }
+.diagram { overflow-x: auto; border-radius: 10px; background: rgba(0,0,0,.3); border: 1px solid var(--line); padding: 14px; }
+.diagram svg { display: block; min-width: 560px; width: 100%; height: auto; }
+.diagram + p { font: 400 .76rem/1.5 var(--f-mono); color: var(--faint); }
+.n rect { fill: #141821; stroke: rgba(255,255,255,.14); }
+.n.hi rect { stroke: var(--amber); fill: #1c1a16; }
+.n text { fill: var(--fg); font: 600 13px var(--f-body); }
+.n text.sub { fill: var(--faint); font: 400 11px var(--f-mono); }
+.e { stroke: rgba(255,255,255,.22); stroke-width: 1.2; fill: none; }
+.e.flow { stroke: var(--amber); stroke-width: 1.4; stroke-dasharray: 4 10; opacity: .7; animation: flow 1.2s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -14; } }
+.pkt { fill: var(--teal); filter: drop-shadow(0 0 4px var(--teal)); }
+.ah { fill: rgba(255,255,255,.4); }
+.pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.pager a { display: grid; gap: 6px; padding: 20px 22px; border: 1px solid var(--line); border-radius: var(--r); background: var(--tile); text-decoration: none; transition: border-color .2s; min-width: 0; }
+.pager a:hover { border-color: rgba(242,180,92,.4); }
+.pager a span { font: 400 .72rem/1 var(--f-mono); color: var(--faint); text-transform: uppercase; letter-spacing: .12em; }
+.pager a b { font: 700 1.1rem/1.2 var(--f-display); }
+.pager a:last-child { text-align: right; }
+
+/* reveal on scroll (only for things below the first screen) */
+.rv { transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+.rv.pre { opacity: 0; transform: translateY(22px); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .rv.pre { opacity: 1; transform: none; }
+  .term { transform: none; }
+}
+</style>
+
+<div class="backdrop" aria-hidden="true"><div class="grid"></div><div class="g1"></div><div class="g2"></div><div class="grain"></div></div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="navbar">
+      <a class="mark" href="#top"><i></i>aman.bhangre</a>
+      <nav aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a class="cta" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="home">
+  <div class="wrap">
+    <div class="hero" id="top">
+      <div class="hero-copy">
+        <span class="chip"><span class="pulse"></span>Available now · remote &amp; freelance</span>
+        <h1>Backend<br><span class="dim">for</span> <span class="hot">AI products.</span></h1>
+        <p class="lede">I'm <strong>Aman Bhangre</strong>, a Python and Django engineer. I design and run the APIs, queues, data and AWS infrastructure that AI startups ship on, from the first schema to production.</p>
+        <div class="ctas">
+          <a class="btn primary" href="#contact">Start a conversation <span class="ar">→</span></a>
+          <a class="btn" href="#work">See case studies</a>
+        </div>
+      </div>
+      <div class="term" role="group" aria-label="Status">
+        <div class="bar"><i></i><i></i><i></i><span>~/aman · zsh</span></div>
+<pre id="term"><span class="c">$</span> <span class="v">whoami --json</span>
+{
+  <span class="k">"role":</span>     <span class="s">"backend engineer"</span>,
+  <span class="k">"focus":</span>    <span class="s">"AI products, APIs"</span>,
+  <span class="k">"stack":</span>    [<span class="s">"python"</span>, <span class="s">"django"</span>, <span class="s">"fastapi"</span>,
+             <span class="s">"celery"</span>, <span class="s">"postgres"</span>, <span class="s">"aws"</span>],
+  <span class="k">"based_in":</span> <span class="s">"Indore, IN (UTC+05:30)"</span>,
+  <span class="k">"open_to":</span>  [<span class="s">"remote roles"</span>, <span class="s">"freelance"</span>],
+  <span class="k">"start":</span>    <span class="s">"immediately"</span>
+}
+<span class="c">$</span> <span class="cursor"></span></pre>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div><b>20<em>21</em></b><span>shipping backend since</span></div>
+      <div><b>2,000<em>+</em></b><span>Play Store downloads for Fashonir</span></div>
+      <div><b>3<em> mo</em></b><span>from junior developer to backend lead</span></div>
+      <div><b>SOC<em> 2</em></b><span>and GDPR work, led on the backend</span></div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
+
+  <div class="wrap">
+    <section class="sec" id="work" aria-labelledby="work-h">
+      <div class="sec-head rv">
+        <span class="eyebrow">Selected work</span>
+        <h2 class="big" id="work-h">Systems I've designed, built and run.</h2>
+      </div>
+      <p class="note rv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Most of my work is client work under confidentiality, so I don't link live demos or name clients. Each case study shows the problem, the architecture, the decisions I made and the outcome.</span></p>
+      <div class="bento">
+        <a class="tile w-4 h-2 feature rv" href="#fashonir">
+          <span class="meta">Founder · 2024 to 2025</span>
+          <h3>Fashonir: hyperlocal fashion discovery, built from zero</h3>
+          <p>I founded it and owned the whole backend and platform, from system design to deployment and monitoring.</p>
+          <div><div class="big-num">2,000+</div><span>downloads on the Play Store</span></div>
+          <div class="mini-diagram" id="mini-fashonir"></div>
+          <div class="go"><div class="tags"><span class="tag">django</span><span class="tag">rest apis</span><span class="tag">aws</span></div><b>→</b></div>
+        </a>
+        <a class="tile w-2 h-2 rv" href="#ai-platform">
+          <span class="meta">Backend lead</span>
+          <h3>Backend for an AI career platform</h3>
+          <p>The production Django system behind an AI product: APIs, video processing on Celery, BM25 search, layered Redis caching and real-time updates. I also led the backend team.</p>
+          <div class="go"><div class="tags"><span class="tag">drf</span><span class="tag">celery</span><span class="tag">redis</span><span class="tag">bm25</span></div><b>→</b></div>
+        </a>
+        <a class="tile w-3 rv" href="#compliance">
+          <span class="meta">Security &amp; privacy</span>
+          <h3>Getting a startup backend SOC 2 and GDPR ready</h3>
+          <p>Access, data handling, privacy and the evidence an audit asks for.</p>
+          <div class="go"><div class="tags"><span class="tag">soc 2</span><span class="tag">gdpr</span></div><b>→</b></div>
+        </a>
+        <a class="tile w-3 rv" href="#infrastructure">
+          <span class="meta">Infrastructure</span>
+          <h3>AWS infrastructure as code</h3>
+          <p>Terraform, Docker and CI/CD instead of hand-built servers.</p>
+          <div class="go"><div class="tags"><span class="tag">terraform</span><span class="tag">aws</span><span class="tag">docker</span></div><b>→</b></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="sec" id="skills" aria-labelledby="skills-h">
+      <div class="sec-head rv">
+        <span class="eyebrow">Skills &amp; how I work</span>
+        <h2 class="big" id="skills-h">The whole backend, owned end to end.</h2>
+      </div>
+      <div class="bento">
+        <div class="tile skill w-2 rv"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></span><h3>Python &amp; Django</h3><p>My main tool for five years, in production.</p><ul><li class="tag">Django</li><li class="tag">DRF</li><li class="tag">FastAPI</li><li class="tag">SQLAlchemy</li></ul></div>
+        <div class="tile skill w-2 rv"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h10M4 17h6"/><circle cx="18" cy="16" r="3"/></svg></span><h3>Async work &amp; real-time</h3><p>Queues and events that keep requests fast.</p><ul><li class="tag">Celery</li><li class="tag">Redis</li><li class="tag">Channels</li><li class="tag">Pusher</li><li class="tag">cron</li></ul></div>
+        <div class="tile skill w-2 rv"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></span><h3>Data &amp; search</h3><p>Schemas, migrations and queries that hold up.</p><ul><li class="tag">PostgreSQL</li><li class="tag">MySQL</li><li class="tag">BM25</li><li class="tag">ETL</li></ul></div>
+        <div class="tile skill w-3 rv"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/></svg></span><h3>Cloud &amp; infrastructure as code</h3><p>Repeatable AWS environments, containers and pipelines, plus Linux server administration.</p><ul><li class="tag">AWS EC2 · S3 · Lambda · CDK</li><li class="tag">Terraform</li><li class="tag">Docker</li><li class="tag">CI/CD</li></ul></div>
+        <div class="tile skill w-3 rv"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.2 5.6L20 9.5l-4.4 3.8L17 19l-5-3-5 3 1.4-5.7L4 9.5l5.8-.9z"/></svg></span><h3>AI tools as a multiplier, not a crutch</h3><p>I use Claude Code and Cursor daily to speed up implementation, debugging and refactoring, and hold that code to the same review bar as everything else.</p><ul><li class="tag">Claude Code</li><li class="tag">Cursor</li><li class="tag">code review</li></ul></div>
+      </div>
+    </section>
+
+
+    <section class="sec" id="about" aria-labelledby="about-h">
+      <div class="about">
+        <div class="text rv">
+          <span class="eyebrow">About</span>
+          <h2 class="big" id="about-h">From one Upwork project to leading backends.</h2>
+          <p>I'm a backend engineer from Indore, India. I started with a freelance project on Upwork in 2021, joined an AI company as a junior backend developer and was promoted to backend lead within three months. In 2024 I founded Fashonir and built its platform myself.</p>
+          <p>I care about reliable systems, sensible performance and code the next engineer can maintain. Today I work as a freelance backend engineer and consultant, and I'm looking for my next AI startup to build with.</p>
+                  </div>
+        <div class="tl rv" aria-label="Experience">
+          <div class="tl-item now"><span class="when">2025 to now</span><h3>Freelance backend lead</h3><p>AI career-development company. Architecture, APIs and servers for a production Django system; SOC 2 and GDPR; mentoring and code review.</p></div>
+          <div class="tl-item"><span class="when">2024 to 2025</span><h3>Founder, Fashonir</h3><p>Hyperlocal fashion discovery platform. Built the backend and platform, ran deployments and monitoring.</p></div>
+          <div class="tl-item"><span class="when">2022 to 2023</span><h3>Backend developer to backend lead</h3><p>AI career-development company. REST APIs, schema design, query optimisation and video processing.</p></div>
+          <div class="tl-item"><span class="when">2021 to 2022</span><h3>Backend intern, KhelNet</h3><p>API features and my first production deployment on AWS EC2.</p></div>
+          <div class="tl-item"><span class="when">2021</span><h3>Freelance developer, Upwork</h3><p>Delivered a client web app end to end.</p></div>
+          <div class="tl-item"><span class="when">2019 to 2023</span><h3>B.Tech, Information Technology</h3><p>Technocrats Institute of Technology, Bhopal.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="hire" aria-labelledby="hire-h">
+      <div class="sec-head rv">
+        <span class="eyebrow">Work with me</span>
+        <h2 class="big" id="hire-h">For startups and teams abroad.</h2>
+      </div>
+      <div class="bento">
+        <div class="tile w-3 rv"><h3>What I take on</h3><p>New backend builds, scaling an existing Django or FastAPI app, background jobs and queues, AWS and Terraform setup, and SOC 2 or GDPR groundwork.</p></div>
+        <div class="tile w-3 rv"><h3>How we can work</h3><p>A fixed-scope project or an ongoing monthly engagement.</p></div>
+        <div class="tile w-3 rv"><h3>Time zone</h3><p>IST (UTC+05:30). I can overlap with Europe and the Gulf, and with US mornings or evenings.</p></div>
+        <div class="tile w-3 rv"><h3>Availability</h3><p>Open now for full-time remote roles and freelance work.</p></div>
+      </div>
+    </section>
+
+    <section class="sec" id="contact" aria-labelledby="contact-h">
+      <div class="contact rv">
+        <div style="display:grid;gap:18px">
+          <span class="eyebrow">Contact</span>
+          <h2 id="contact-h">Let's build your <span>backend.</span></h2>
+          <p class="muted">Tell me what you're building and where it hurts. I usually reply within a day.</p>
+        </div>
+        <dl>
+          <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/aman-bhangre" target="_blank" rel="noopener">linkedin.com/in/aman-bhangre ↗</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Aman Bhangre · Indore, India</span>
+      <span class="colophon">This site: static HTML, hosted on GitHub Pages</span>
+    </footer>
+  </div>
+</main>
+
+<main id="case-view" hidden>
+  <div class="wrap"><article class="case" id="case-root" aria-live="polite"></article>
+    <footer><span>© 2026 Aman Bhangre · Indore, India</span><a href="#contact" style="color:var(--amber)">Get in touch →</a></footer>
+  </div>
+</main>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var CASES = [
+    {
+      id: 'fashonir', eyebrow: 'Founder · 2024 to 2025', title: 'Fashonir',
+      lede: 'A hyperlocal fashion discovery platform, built from zero. I founded it and owned the entire backend and platform architecture.',
+      facts: [['Role', 'Founder, sole backend owner'], ['When', '2024 to Mar 2025'], ['Users', '2,000+ Play Store downloads'], ['Stack', 'Python, Django, AWS']],
+      context: 'Fashonir helped people discover fashion from stores near them. It was an early-stage startup focused on AI-driven product experiences, and I ran it from idea to build to iteration. ',
+      problem: [''],
+      role: 'I designed and built every backend service, set up the servers, ran deployments and monitoring, and made the product calls as founder.',
+      diagram: { label: 'Fashonir system overview', w: 640, h: 230, nodes: [
+        { id: 'app', x: 10, y: 92, t: 'Android app', s: 'Play Store' },
+        { id: 'api', x: 235, y: 92, t: 'REST API', s: 'Django', hi: 1 },
+        { id: 'aws', x: 460, y: 92, t: 'AWS', s: 'servers, deploys' }
+      ], edges: [['app', 'api'], ['api', 'aws']] },
+      caption: 'Simplified overview.',
+      decisions: ['I used AI-assisted workflows to prototype and validate features quickly before investing in them.'],
+      results: ['2,000+ downloads on the Play Store.'],
+      stack: 'Python · Django · REST APIs · AWS',
+      lessons: ''
+    },
+    {
+      id: 'ai-platform', eyebrow: 'Backend lead · AI career-development company', title: 'Backend for an AI career platform',
+      lede: 'The production Django system behind an AI career-development product. I joined as a junior developer, became backend lead within three months, and later came back to lead the backend again.',
+      facts: [['Role', 'Backend lead'], ['When', '2022 to 2023, 2025 to now'], ['Team'], ['Stack', 'Django, Celery, Redis, Postgres']],
+      context: 'The product helps people develop their careers with AI. The backend serves its APIs, processes video, powers search and pushes real-time updates. I can\'t name the client, so this covers the architecture and my decisions rather than the product itself.',
+      problem: [''],
+      role: 'I owned the architecture, API design and server infrastructure, led features from requirements to release, mentored engineers and ran code reviews.',
+      diagram: { label: 'AI career platform system overview', w: 640, h: 300, nodes: [
+        { id: 'cl', x: 10, y: 127, t: 'Web and mobile', s: 'clients' },
+        { id: 'api', x: 235, y: 127, t: 'API', s: 'Django / DRF', hi: 1 },
+        { id: 'db', x: 460, y: 10, t: 'PostgreSQL', s: 'schema, ORM' },
+        { id: 'rd', x: 460, y: 68, t: 'Redis', s: 'multi-layer cache' },
+        { id: 'q', x: 460, y: 127, t: 'Celery workers', s: 'video processing' },
+        { id: 'se', x: 460, y: 186, t: 'Search', s: 'BM25' },
+        { id: 'rt', x: 460, y: 244, t: 'Real-time', s: 'Channels, Pusher' }
+      ], edges: [['cl', 'api'], ['api', 'db'], ['api', 'rd'], ['api', 'q'], ['api', 'se'], ['api', 'rt']] },
+      caption: 'Simplified overview, with no internal names.',
+      decisions: ['Moved heavy work such as video processing onto Celery workers so API requests stay fast. ', 'Layered caching with Redis in front of the database. ', 'BM25 for search. '],
+      results: ['Raised the team\'s backend standards through code review and mentoring. '],
+      stack: 'Python · Django · DRF · Celery · Redis · PostgreSQL · Django Channels · Pusher · AWS',
+      lessons: ''
+    },
+    {
+      id: 'compliance', eyebrow: 'Security & privacy', title: 'Getting a startup backend SOC 2 and GDPR ready',
+      lede: 'I led and supported SOC 2 and GDPR work for a Django product, working across engineering and product on security, privacy and data handling.',
+      facts: [['Role', 'Engineering lead for compliance'], ['When'], ['Scope', 'SOC 2, GDPR'], ['Outcome']],
+      context: 'Startups selling to larger customers get asked for SOC 2, and anyone with EU users needs GDPR in place. Both turn into concrete backend work.',
+      problem: [''],
+      role: 'I worked across engineering and product to put security, privacy and data-handling practices into the backend. ',
+      diagram: null,
+      controls: null,
+      decisions: [''],
+      results: [''],
+      stack: 'Django · PostgreSQL · AWS',
+      lessons: ''
+    },
+    {
+      id: 'infrastructure', eyebrow: 'Infrastructure', title: 'AWS infrastructure as code',
+      lede: 'AWS environments defined in Terraform, built into Docker images and shipped through CI/CD.',
+      facts: [['Role', 'Backend and infra owner'], ['When'], ['Cloud', 'AWS'], ['Tools', 'Terraform, Docker, CI/CD']],
+      context: '',
+      problem: [''],
+      role: 'I set up and ran the infrastructure: EC2, S3, Lambda and CDK on AWS, Docker images, Terraform and the CI/CD pipeline, plus Linux server administration.',
+      diagram: { label: 'Deployment pipeline', w: 660, h: 230, nodes: [
+        { id: 'gh', x: 10, y: 92, w: 130, t: 'GitHub', s: 'pull request' },
+        { id: 'ci', x: 175, y: 92, w: 140, t: 'CI/CD', s: 'tests, build', hi: 1 },
+        { id: 'img', x: 350, y: 30, w: 140, t: 'Docker image', s: 'registry' },
+        { id: 'tf', x: 350, y: 154, w: 140, t: 'Terraform', s: 'plan, apply' },
+        { id: 'aws', x: 525, y: 92, w: 125, t: 'AWS', s: 'EC2, S3, Lambda' }
+      ], edges: [['gh', 'ci'], ['ci', 'img'], ['ci', 'tf'], ['img', 'aws'], ['tf', 'aws']] },
+      caption: 'Simplified overview.',
+      decisions: [''],
+      results: [''],
+      stack: 'AWS (EC2, S3, Lambda, CDK) · Terraform · Docker · CI/CD · Linux',
+      lessons: ''
+    }
+  ];
+
+  // Diagram renderer: nodes on a grid, elbow edges with flowing dashes and moving packets.
+  var uid = 0;
+  function diagram(d, opts) {
+    opts = opts || {};
+    var W = d.w || 640, H = d.h || 240, nh = 46, id = 'd' + (uid++);
+    var byId = {};
+    d.nodes.forEach(function (n) { byId[n.id] = n; n.w = n.w || 170; });
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + d.label + '">';
+    s += '<defs><marker id="ah' + id + '" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0 L8 4 L0 8 z"/></marker></defs>';
+    d.edges.forEach(function (e, i) {
+      var a = byId[e[0]], b = byId[e[1]];
+      var x1 = a.x + a.w, y1 = a.y + nh / 2, x2 = b.x, y2 = b.y + nh / 2, mx = Math.round((x1 + x2) / 2);
+      var path = 'M' + x1 + ' ' + y1 + ' H' + mx + ' V' + y2 + ' H' + (x2 - 2);
+      s += '<path class="e" marker-end="url(#ah' + id + ')" d="' + path + '"/>';
+      s += '<path class="e flow" d="' + path + '"/>';
+      if (!reduce) s += '<circle class="pkt" r="3"><animateMotion dur="' + (2.2 + (i % 3) * .5) + 's" begin="' + (i * .35) + 's" repeatCount="indefinite" path="' + path + '"/></circle>';
+    });
+    d.nodes.forEach(function (n) {
+      s += '<g class="n' + (n.hi ? ' hi' : '') + '"><rect x="' + n.x + '" y="' + n.y + '" width="' + n.w + '" height="' + nh + '" rx="8"/>';
+      s += '<text x="' + (n.x + 14) + '" y="' + (n.y + 20) + '">' + n.t + '</text>';
+      if (n.s) s += '<text class="sub" x="' + (n.x + 14) + '" y="' + (n.y + 36) + '">' + n.s + '</text>';
+      s += '</g>';
+    });
+    return s + '</svg>';
+  }
+
+  function li(t) { return '<li>' + t + '</li>'; }
+  function card(label, n, body, full) { return '<section class="cs' + (full ? ' full' : '') + '"><h2><span>' + n + '</span>' + label + '</h2>' + body + '</section>'; }
+  function renderCase(c) {
+    var i = CASES.indexOf(c), prev = CASES[(i + CASES.length - 1) % CASES.length], next = CASES[(i + 1) % CASES.length];
+    var h = '<a class="back" href="#work">← All work</a>';
+    h += '<header><span class="eyebrow">' + c.eyebrow + '</span><h1>' + c.title + '</h1><p class="lede">' + c.lede + '</p></header>';
+    h += '<dl class="facts">' + c.facts.filter(function (f) { return f[1]; }).map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>'; }).join('') + '</dl>';
+    var b = '', k = 0;
+    function txt(t) { return (t || '').trim(); }
+    function items(a) { return (a || []).map(txt).filter(Boolean); }
+    function add(label, body, full) { k++; b += card(label, (k < 10 ? '0' : '') + k, body, full); }
+    if (txt(c.context)) add('Context', '<p>' + txt(c.context) + '</p>');
+    if (txt(c.role)) add('My role', '<p>' + txt(c.role) + '</p>');
+    if (items(c.problem).length) add('Problem and constraints', '<ul>' + items(c.problem).map(li).join('') + '</ul>', true);
+    if (c.diagram) add('Architecture', '<div class="diagram">' + diagram(c.diagram) + '</div><p>' + c.caption + '</p>', true);
+    if (items(c.decisions).length) add('Key decisions', '<ul>' + items(c.decisions).map(li).join('') + '</ul>');
+    if (items(c.results).length) add('Results', '<ul>' + items(c.results).map(li).join('') + '</ul>');
+    if (txt(c.stack)) add('Stack', '<p>' + txt(c.stack) + '</p>');
+    if (txt(c.lessons)) add('What I\'d do differently', '<p>' + txt(c.lessons) + '</p>');
+    h += '<div class="case-body">' + b + '</div>';
+    h += '<nav class="pager" aria-label="More case studies"><a href="#' + prev.id + '"><span>← Previous</span><b>' + prev.title + '</b></a><a href="#' + next.id + '"><span>Next →</span><b>' + next.title + '</b></a></nav>';
+    return h;
+  }
+
+  // Mini diagram on the Fashonir tile
+  var mini = document.getElementById('mini-fashonir');
+  if (mini) mini.innerHTML = diagram(CASES[0].diagram);
+
+  // Stack marquee
+  var stack = ['Python', 'Django', 'Django REST Framework', 'FastAPI', 'Celery', 'Redis', 'PostgreSQL', 'MySQL', 'Django Channels', 'Pusher', 'BM25 search', 'AWS EC2', 'S3', 'Lambda', 'CDK', 'Terraform', 'Docker', 'CI/CD', 'Linux', 'Go', 'TypeScript', 'Dart', 'Claude Code', 'Cursor'];
+  var m = document.getElementById('marquee');
+  if (m) { var row = stack.map(function (t) { return '<span>' + t + '</span>'; }).join(''); m.innerHTML = row + row; }
+
+  // Spotlight that follows the pointer on tiles
+  document.addEventListener('pointermove', function (e) {
+    var t = e.target.closest && e.target.closest('.tile');
+    if (!t) return;
+    var r = t.getBoundingClientRect();
+    t.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    t.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+
+  // Terminal types itself in (full text stays in the HTML for no-JS and reduced motion)
+  var term = document.getElementById('term');
+  if (term && !reduce) {
+    var full = term.innerHTML;
+    var tmp = document.createElement('div'); tmp.innerHTML = full;
+    var nodes = Array.prototype.slice.call(tmp.childNodes);
+    term.innerHTML = '';
+    var ni = 0, ci = 0, cur = null;
+    (function step() {
+      if (ni >= nodes.length) return;
+      var src = nodes[ni];
+      if (src.nodeType === 1 && src.classList.contains('cursor')) { term.appendChild(src.cloneNode(true)); ni++; return step(); }
+      var text = src.textContent;
+      if (!cur) { cur = src.nodeType === 3 ? document.createTextNode('') : src.cloneNode(false); term.appendChild(cur); }
+      var chunk = text.slice(ci, ci + 3); ci += 3;
+      cur.textContent += chunk;
+      if (ci >= text.length) { ni++; ci = 0; cur = null; }
+      setTimeout(step, ni < 2 ? 22 : 7);
+    })();
+  }
+
+  // Reveal below-the-fold blocks as they scroll in
+  function setupReveal(scope) {
+    var els = scope.querySelectorAll('.rv');
+    if (reduce || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { var t = en.target; t.classList.remove('pre'); io.unobserve(t); setTimeout(function () { t.style.transitionDelay = ''; }, 900); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    Array.prototype.forEach.call(els, function (el, k) {
+      if (el.getBoundingClientRect().top > window.innerHeight) {
+        el.classList.add('pre'); el.style.transitionDelay = ((k % 3) * 70) + 'ms'; io.observe(el);
+      }
+    });
+  }
+
+  var home = document.getElementById('home'), view = document.getElementById('case-view'), root = document.getElementById('case-root');
+  function route() {
+    var id = (location.hash || '').slice(1);
+    var c = CASES.filter(function (x) { return x.id === id; })[0];
+    if (c) {
+      root.innerHTML = renderCase(c);
+      home.hidden = true; view.hidden = false;
+      window.scrollTo(0, 0);
+      document.title = c.title + ' · Aman Bhangre';
+    } else {
+      view.hidden = true; home.hidden = false;
+      document.title = 'Aman Bhangre';
+      if (id) { var el = document.getElementById(id); if (el) el.scrollIntoView(); }
+    }
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  setupReveal(home);
+})();
+</script>
